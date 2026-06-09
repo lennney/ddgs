@@ -195,7 +195,7 @@ class DDGS:
                 futures[future] = engine
 
                 if len(futures) >= max_workers or i >= max_workers:
-                    done, not_done = wait(futures, timeout=self._timeout, return_when="FIRST_EXCEPTION")
+                    done, not_done = wait(futures, timeout=self._timeout, return_when="ALL_COMPLETED")
                     for f, f_engine in futures.items():
                         if f in done:
                             try:
